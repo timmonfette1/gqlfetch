@@ -11,6 +11,55 @@ import (
 
 func strPtr(s string) *string { return &s }
 
+func Test_printRootOperationTypes(t *testing.T) {
+	type args struct {
+		sb  strings.Builder
+		sch introspectionSchema
+	}
+	tests := map[string]struct {
+		args   args
+		expect string
+	}{
+		"root operation types": {
+			args: args{
+				sb: strings.Builder{},
+				sch: introspectionSchema{
+					QueryType: ast.Definition{
+						Name: "RootQueryType",
+					},
+					MutationType: ast.Definition{
+						Name: "RootMutationType",
+					},
+					SubscriptionType: ast.Definition{
+						Name: "subscription_type",
+					},
+				},
+			},
+			expect: "schema {\n\tquery: RootQueryType\n\tmutation: RootMutationType\n\tsubscription: subscription_type\n}\n\n",
+		},
+		"root operation types - missing types": {
+			args: args{
+				sb: strings.Builder{},
+				sch: introspectionSchema{
+					MutationType: ast.Definition{
+						Name: "RootMutationType",
+					},
+				},
+			},
+			expect: "schema {\n\tmutation: RootMutationType\n}\n\n",
+		},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			printRootOperationTypes(&tt.args.sb, tt.args.sch.QueryType, tt.args.sch.MutationType, tt.args.sch.SubscriptionType)
+			got := tt.args.sb.String()
+			if got != tt.expect {
+				t.Errorf("printing root operation types expect: %v got: %v", tt.expect, got)
+			}
+		})
+	}
+}
+
 func Test_printInterface(t *testing.T) {
 	type args struct {
 		sb  strings.Builder

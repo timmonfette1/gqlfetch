@@ -10,7 +10,6 @@ import (
 	"github.com/suessflorian/gqlfetch"
 )
 
-
 func main() {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()

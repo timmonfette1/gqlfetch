@@ -117,7 +117,12 @@ func BuildClientSchemaFromFile(
 func printSchema(schema introspectionSchema, withoutBuiltins bool) string {
 	sb := &strings.Builder{}
 
-	err := printDirectives(sb, schema.Directives, withoutBuiltins)
+	err := printRootOperationTypes(sb, schema.QueryType, schema.MutationType, schema.SubscriptionType)
+	if err != nil {
+		return fmt.Sprintf("unable to write root operation types: %v", err)
+	}
+
+	err = printDirectives(sb, schema.Directives, withoutBuiltins)
 	if err != nil {
 		return fmt.Sprintf("unable to write directives: %v", err)
 	}
@@ -127,6 +132,35 @@ func printSchema(schema introspectionSchema, withoutBuiltins bool) string {
 	}
 
 	return sb.String()
+}
+
+func printRootOperationTypes(sb *strings.Builder, queryType, mutationType, subscriptionType ast.Definition) error {
+	hasQueryType := queryType.Name != ""
+	hasMutationType := mutationType.Name != ""
+	hasSubscriptionType := subscriptionType.Name != ""
+	if hasQueryType || hasMutationType || hasSubscriptionType {
+		sb.WriteString("schema {")
+
+		if hasQueryType {
+			sb.WriteString("\n")
+			sb.WriteString(fmt.Sprintf("\tquery: %s", queryType.Name))
+		}
+		if hasMutationType {
+			sb.WriteString("\n")
+			sb.WriteString(fmt.Sprintf("\tmutation: %s", mutationType.Name))
+		}
+		if hasSubscriptionType {
+			sb.WriteString("\n")
+			sb.WriteString(fmt.Sprintf("\tsubscription: %s", subscriptionType.Name))
+		}
+
+		sb.WriteString("\n")
+		sb.WriteString("}")
+		sb.WriteString("\n")
+		sb.WriteString("\n")
+	}
+
+	return nil
 }
 
 func printDirectives(sb *strings.Builder, directives []introspectionDirectiveDefinition, withoutBuiltins bool) error {
