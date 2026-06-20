@@ -7,7 +7,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/suessflorian/gqlfetch"
+	"github.com/timmonfette1/gqlfetch"
 )
 
 func main() {

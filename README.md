@@ -6,7 +6,7 @@ GraphQL introspection based schema generator, introspection query document mirro
 
 ```go
 import (
-	"github.com/suessflorian/gqlfetch"
+	"github.com/timmonfette1/gqlfetch"
 )
 
 func main() {
@@ -18,7 +18,7 @@ func main() {
 Introduced a directory here `/gqlfetch` which will create a `gqlfetch` cli tool.
 
 ```bash
-go install github.com/suessflorian/gqlfetch/gqlfetch
+go install github.com/timmonfette1/gqlfetch/gqlfetch
 # gqlfetch --help
 gqlfetch --endpoint "localhost:8080/query" > schema.graphql
 ```
