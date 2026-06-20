@@ -1,0 +1,14 @@
+[tools]
+go = "1.26.4"
+
+[tasks.build]
+description = "Build the repository"
+run = [
+    "go fmt ./...",
+    "go build ./...",
+    "go vet -composites=false ./..."
+]
+
+[tasks.test]
+description = "Run unit tests"
+run = "go test ./..."

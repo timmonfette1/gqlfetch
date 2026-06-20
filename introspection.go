@@ -17,10 +17,11 @@ type introspectionResults struct {
 }
 
 type introspectionSchema struct {
-	QueryType    ast.Definition                     `json:"queryType"`
-	MutationType ast.Definition                     `json:"mutationType"`
-	Types        []introspectionTypeDefinition      `json:"types"`
-	Directives   []introspectionDirectiveDefinition `json:"directives"`
+	QueryType        ast.Definition                     `json:"queryType"`
+	MutationType     ast.Definition                     `json:"mutationType"`
+	SubscriptionType ast.Definition                     `json:"subscriptionType"`
+	Types            []introspectionTypeDefinition      `json:"types"`
+	Directives       []introspectionDirectiveDefinition `json:"directives"`
 }
 
 type introspectionTypeDefinition struct {
